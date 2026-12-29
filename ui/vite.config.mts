@@ -8,6 +8,7 @@ import { defineConfig } from "vite";
 import { hoistBuiltUrlBasePath, renderBuiltUrl } from "./lib/utils/builtUrl";
 import { chunkGroupOf, type GetModule } from "./viteChunkGroups";
 import { devServerProxy } from "./viteDevProxy";
+import { i18nCatalogs } from "./viteI18nCatalogs";
 import { precompress } from "./vitePrecompress";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -44,6 +45,7 @@ export default defineConfig({
 			autoCodeSplitting: true,
 		}),
 		react(),
+		i18nCatalogs(__dirname),
 		tailwindcss(),
 		{
 			name: "hoist-built-url-base-path",
